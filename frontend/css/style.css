@@ -656,7 +656,7 @@ input[type=password] {
     padding: 7px;
     display: block;
 }
-.biusnesstable-row{
+.businesstable-row{
     border: 1px;
     border-color: #ddd;
     background-color: #fff;
@@ -666,7 +666,7 @@ input[type=password] {
     height: 100px;
    
 }
-.biusness-description16-03 {
+.business-description16-03 {
     background-color: #f7f7f7;
     padding: 30px;
     margin-top: 30px;
