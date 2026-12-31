@@ -3,53 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <title>Service Finder - Find Services in Lesotho</title>
-<<<<<<< HEAD
     <meta name="description" content="Find the best service providers in Lesotho - from beauty to household maintenance" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!-- Favicon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
-=======
-    <meta
-      name="description"
-      content="Find the best service providers in Lesotho - from beauty to household maintenance"
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <!-- Favicon -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    />
->>>>>>> a582e4b4fb94af32bb343023e7659c9ea102002a
 
     <!-- CSS Files -->
     <link rel="stylesheet" type="text/css" href="/css/style.css" />
     <link rel="stylesheet" type="text/css" href="/css/bootstrap.css" />
     <link rel="stylesheet" type="text/css" href="/css/animate.css" />
     <link rel="stylesheet" type="text/css" href="/css/homePage.css" />
-<<<<<<< HEAD
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Nunito:400,400i,600,600i,700" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css?family=Poiret+One" rel="stylesheet" />
-=======
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-    />
-
-    <!-- Google Fonts -->
-    <link
-      href="https://fonts.googleapis.com/css?family=Nunito:400,400i,600,600i,700"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css?family=Poiret+One"
-      rel="stylesheet"
-    />
->>>>>>> a582e4b4fb94af32bb343023e7659c9ea102002a
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
   </head>
 
@@ -60,19 +29,8 @@
         <div class="row">
           <div class="col-md-6">
             <div class="left-menu">
-<<<<<<< HEAD
                   <a href="#" onclick="openComplaintModal(event)"
                     ><i class="fa fa-envelope" aria-hidden="true"></i> Contact Us</a>
-=======
-              <ul>
-                <li>
-                  <a href="#" onclick="openComplaintModal(event)"
-                    ><i class="fa fa-envelope" aria-hidden="true"></i> Contact
-                    Us</a
-                  >
-                </li>
-              </ul>
->>>>>>> a582e4b4fb94af32bb343023e7659c9ea102002a
             </div>
           </div>
         </div>
@@ -90,12 +48,7 @@
                 class="navbar-toggle collapsed"
                 data-toggle="collapse"
                 data-target="#bs-example-navbar-collapse-1"
-<<<<<<< HEAD
                 aria-expanded="false">
-=======
-                aria-expanded="false"
-              >
->>>>>>> a582e4b4fb94af32bb343023e7659c9ea102002a
                 <span class="sr-only">Toggle navigation</span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
@@ -265,42 +218,23 @@
           </div>
 
           <!-- Pagination -->
-          <ul class="pagination">
+          <ul class="pagination" v-if="totalPages > 1">
             <!-- Previous -->
             <li v-if="currentPage > 1">
-              <a href="#" @click.prevent="loadServices(currentPage - 1)"
-                >&laquo;</a
-              >
+              <a href="#" aria-label="Previous page"
+                 @click.prevent="loadServices(currentPage - 1)">&laquo;</a>
             </li>
-
+          
             <!-- Page Numbers -->
-            <li
-              v-for="n in totalPages"
-              :key="`page-${n}`"
-<<<<<<< HEAD
-              :class="{ active: n === currentPage }">
-              <a href="#" @click.prevent="loadServices(n)"> {{ n }} </a>
+            <li v-for="n in visiblePages" :key="`page-${n}`"
+                :class="{ active: n === currentPage }">
+              <a href="#" @click.prevent="n !== currentPage && loadServices(n)">{{ n }}</a>
             </li>
-            <li v-for="n in visiblePages" :key="`page-${n}`"></li>
-
+          
+            <!-- Next -->
             <li v-if="currentPage < totalPages">
-              <a href="#" @click.prevent="loadServices(currentPage + 1)"
-                >&raquo;</a>
-=======
-              :class="{ active: n === currentPage }"
-            >
-              <a href="#" @click.prevent="loadServices(n)"> {{ n }} </a>
-            </li>
-
-            <li v-for="n in visiblePages" :key="`page-${n}`">
-              <!-- Next -->
-            </li>
-
-            <li v-if="currentPage < totalPages">
-              <a href="#" @click.prevent="loadServices(currentPage + 1)"
-                >&raquo;</a
-              >
->>>>>>> a582e4b4fb94af32bb343023e7659c9ea102002a
+              <a href="#" aria-label="Next page"
+                 @click.prevent="loadServices(currentPage + 1)">&raquo;</a>
             </li>
           </ul>
         </div>
@@ -517,7 +451,6 @@
 
                 <!-- CONTACT -->
 
-                <!-- Socials style="margin-top: 5px; font-size: 16px;"-->
               </div>
               <!-- END RIGHT COLUMN -->
               <div style="position: absolute; bottom: 20px; right: 20px">
