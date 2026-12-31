@@ -41,18 +41,18 @@ window.addEventListener("beforeunload", () => {
 });
 
 // ---- Statistics Counter ----
-// async function loadStats() {
-//   try {
-//     const res = await fetch("/api/stats");
-//     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-//     const { serviceCount, visitorCount } = await res.json();
+async function loadStats() {
+  try {
+    const res = await fetch("/api/stats");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { serviceCount, visitorCount } = await res.json();
 
-//     animateWhenVisible("serviceCount", serviceCount); //animateCount('serviceCount', serviceCount);
-//     animateWhenVisible("visitorCount", visitorCount); //animateCount('visitorCount', visitorCount);
-//   } catch (err) {
-//     console.error("Failed to load stats:", err);
-//   }
-// }
+    animateWhenVisible("serviceCount", serviceCount); //animateCount('serviceCount', serviceCount);
+    animateWhenVisible("visitorCount", visitorCount); //animateCount('visitorCount', visitorCount);
+  } catch (err) {
+    console.error("Failed to load stats:", err);
+  }
+}
 
 //new
 function animateWhenVisible(elementId, target) {
@@ -85,7 +85,7 @@ function animateCount(el, target, duration = 1000) {
 }
 
 // Load stats on page load
-//loadStats();
+loadStats();
 
 // complaint modal
 function openComplaintModal(e) {

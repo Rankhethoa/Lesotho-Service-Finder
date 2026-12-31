@@ -3,37 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <title>Service Finder - Find Services in Lesotho</title>
-    <meta
-      name="description"
-      content="Find the best service providers in Lesotho - from beauty to household maintenance"
-    />
+    <meta name="description" content="Find the best service providers in Lesotho - from beauty to household maintenance" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!-- Favicon -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
 
     <!-- CSS Files -->
     <link rel="stylesheet" type="text/css" href="/css/style.css" />
     <link rel="stylesheet" type="text/css" href="/css/bootstrap.css" />
     <link rel="stylesheet" type="text/css" href="/css/animate.css" />
     <link rel="stylesheet" type="text/css" href="/css/homePage.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
 
     <!-- Google Fonts -->
-    <link
-      href="https://fonts.googleapis.com/css?family=Nunito:400,400i,600,600i,700"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css?family=Poiret+One"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:400,400i,600,600i,700" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Poiret+One" rel="stylesheet" />
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
   </head>
 
@@ -44,14 +29,8 @@
         <div class="row">
           <div class="col-md-6">
             <div class="left-menu">
-              <ul>
-                <li>
                   <a href="#" onclick="openComplaintModal(event)"
-                    ><i class="fa fa-envelope" aria-hidden="true"></i> Contact
-                    Us</a
-                  >
-                </li>
-              </ul>
+                    ><i class="fa fa-envelope" aria-hidden="true"></i> Contact Us</a>
             </div>
           </div>
         </div>
@@ -69,8 +48,7 @@
                 class="navbar-toggle collapsed"
                 data-toggle="collapse"
                 data-target="#bs-example-navbar-collapse-1"
-                aria-expanded="false"
-              >
+                aria-expanded="false">
                 <span class="sr-only">Toggle navigation</span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
@@ -252,19 +230,14 @@
             <li
               v-for="n in totalPages"
               :key="`page-${n}`"
-              :class="{ active: n === currentPage }"
-            >
+              :class="{ active: n === currentPage }">
               <a href="#" @click.prevent="loadServices(n)"> {{ n }} </a>
             </li>
-
-            <li v-for="n in visiblePages" :key="`page-${n}`">
-              <!-- Next -->
-            </li>
+            <li v-for="n in visiblePages" :key="`page-${n}`"></li>
 
             <li v-if="currentPage < totalPages">
               <a href="#" @click.prevent="loadServices(currentPage + 1)"
-                >&raquo;</a
-              >
+                >&raquo;</a>
             </li>
           </ul>
         </div>
@@ -1319,7 +1292,6 @@
               try {
                 const res = await fetch(`${this.apiUrl}?limit=5`);
                 const data = await res.json();
-                //this.topProviders = (data.services || []).slice(0, 5);
                 this.topProviders = (data.services || []).slice(0, 5);
               } catch (fallbackErr) {
                 console.error("Fallback also failed:", fallbackErr);
@@ -1327,18 +1299,6 @@
               }
             } finally {
               this.loadingTopProviders = false;
-            }
-          },
-          async loadStats() {
-            try {
-              const res = await fetch("/api/stats");
-              if (!res.ok) throw new Error(`HTTP ${res.status}`);
-              const { serviceCount, visitorCount } = await res.json();
-
-              animateWhenVisible("serviceCount", serviceCount); //animateCount('serviceCount', serviceCount);
-              animateWhenVisible("visitorCount", visitorCount); //animateCount('visitorCount', visitorCount);
-            } catch (err) {
-              console.error("Failed to load stats:", err);
             }
           },
         },
@@ -1372,12 +1332,6 @@
           const servicesData = await servicesRes.json();
           document.getElementById("serviceCount").textContent =
             servicesData.count;
-
-          // Fetch unique visitor count
-          const visitorsRes = await fetch("/api/visitors");
-          const visitorsData = await visitorsRes.json();
-          document.getElementById("visitorCount").textContent =
-            visitorsData.count;
         } catch (err) {
           console.error("Error loading counts:", err);
         }
