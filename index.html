@@ -1355,10 +1355,6 @@
               try {
                 const res = await fetch(`${this.apiUrl}?limit=5`);
                 const data = await res.json();
-<<<<<<< HEAD
-=======
-                //this.topProviders = (data.services || []).slice(0, 5);
->>>>>>> a582e4b4fb94af32bb343023e7659c9ea102002a
                 this.topProviders = (data.services || []).slice(0, 5);
               } catch (fallbackErr) {
                 console.error("Fallback also failed:", fallbackErr);
@@ -1368,21 +1364,6 @@
               this.loadingTopProviders = false;
             }
           },
-<<<<<<< HEAD
-=======
-          async loadStats() {
-            try {
-              const res = await fetch("/api/stats");
-              if (!res.ok) throw new Error(`HTTP ${res.status}`);
-              const { serviceCount, visitorCount } = await res.json();
-
-              animateWhenVisible("serviceCount", serviceCount); //animateCount('serviceCount', serviceCount);
-              animateWhenVisible("visitorCount", visitorCount); //animateCount('visitorCount', visitorCount);
-            } catch (err) {
-              console.error("Failed to load stats:", err);
-            }
-          },
->>>>>>> a582e4b4fb94af32bb343023e7659c9ea102002a
         },
       }).mount("#app");
     </script>
@@ -1414,15 +1395,6 @@
           const servicesData = await servicesRes.json();
           document.getElementById("serviceCount").textContent =
             servicesData.count;
-<<<<<<< HEAD
-=======
-
-          // Fetch unique visitor count
-          const visitorsRes = await fetch("/api/visitors");
-          const visitorsData = await visitorsRes.json();
-          document.getElementById("visitorCount").textContent =
-            visitorsData.count;
->>>>>>> a582e4b4fb94af32bb343023e7659c9ea102002a
         } catch (err) {
           console.error("Error loading counts:", err);
         }
